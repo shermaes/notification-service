@@ -1,0 +1,21 @@
+CREATE TABLE notifications (
+    notification_id INT AUTO_INCREMENT PRIMARY KEY,
+    event_id VARCHAR(120),
+    event_type VARCHAR(120),
+    event_version VARCHAR(50),
+    occurred_at TIMESTAMP NULL,
+    source VARCHAR(120),
+    correlation_id VARCHAR(120),
+    partition_key VARCHAR(120),
+    order_id INT,
+    user_id INT,
+    channel VARCHAR(30),
+    recipient_email VARCHAR(200),
+    template_code VARCHAR(120),
+    provider_message_id VARCHAR(120),
+    sent_at TIMESTAMP NULL,
+    status VARCHAR(30),
+    message VARCHAR(400),
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL
+);

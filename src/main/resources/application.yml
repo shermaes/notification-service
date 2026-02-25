@@ -1,0 +1,57 @@
+
+server:
+  servlet:
+    context-path: /notification-service
+
+spring:
+  zipkin:
+    base-url: ${SPRING_ZIPKIN_BASE_URL:http://localhost:9411/}
+  config:
+    import: ${SPRING_CONFIG_IMPORT:optional:configserver:http://localhost:9296}
+  application:
+    name: NOTIFICATION-SERVICE
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ${SPRING_KAFKA_CONSUMER_GROUP_ID:notification-service-group}
+      auto-offset-reset: earliest
+  profiles:
+    active:
+    - dev
+
+app:
+  kafka:
+    topics:
+      payment-events: ${APP_TOPIC_PAYMENT_EVENTS:payment.events}
+      shipping-events: ${APP_TOPIC_SHIPPING_EVENTS:shipping.events}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      notificationService:
+        register-health-indicator: true
+        event-consumer-buffer-size: 10
+        automatic-transition-from-open-to-half-open-enabled: true
+        failure-rate-threshold: 50
+        minimum-number-of-calls: 5
+        permitted-number-of-calls-in-half-open-state: 3
+        sliding-window-size: 10
+        wait-duration-in-open-state: 5s
+        sliding-window-type: COUNT_BASED
+
+management:
+  health:
+    circuitbreakers:
+      enabled: true
+  endpoint:
+    health:
+      show-details: always
+
+
+
+
+
+
+
+
+
