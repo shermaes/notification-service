@@ -1,6 +1,6 @@
 package com.selimhorri.app.messaging;
 
-import org.springframework.kafka.annotation.KafkaListener;
+import io.awspring.cloud.messaging.listener.annotation.SqsListener;
 import org.springframework.stereotype.Component;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -20,17 +20,13 @@ public class NotificationEventListener {
 	private final ObjectMapper objectMapper;
 	private final NotificationService notificationService;
 
-	@KafkaListener(
-			topics = "${app.kafka.topics.payment-events:payment.events}",
-			groupId = "${spring.kafka.consumer.group-id:notification-service-group}")
+	@SqsListener("${app.sqs.queues.payment-events:biostock-payment-events}")
 	public void onPaymentEvent(final String rawMessage) {
 		log.info("*** payment.events listener; message received *");
 		this.notificationService.processPaymentEvent(parse(rawMessage, PaymentEventDto.class));
 	}
 
-	@KafkaListener(
-			topics = "${app.kafka.topics.shipping-events:shipping.events}",
-			groupId = "${spring.kafka.consumer.group-id:notification-service-group}")
+	@SqsListener("${app.sqs.queues.shipping-events:biostock-shipping-events}")
 	public void onShippingEvent(final String rawMessage) {
 		log.info("*** shipping.events listener; message received *");
 		this.notificationService.processShippingEvent(parse(rawMessage, ShippingEventDto.class));
